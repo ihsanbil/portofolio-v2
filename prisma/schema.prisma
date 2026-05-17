@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteConfig {
+  id              String   @id @default(cuid())
+  brandName       String   @default("Bilhaqtech")
+  logoUrl         String?
+  faviconUrl      String?
+  metaTitle       String?
+  metaDescription String?  @db.Text
+  email           String?
+  phone           String?
+  address         String?  @db.Text
+  footerText      String?
+  updatedAt       DateTime @updatedAt
+}
+
+model Profile {
+  id          String   @id @default(cuid())
+  name        String
+  headline    String
+  bio         String   @db.Text
+  avatarUrl   String?
+  resumeUrl   String?
+  location    String?
+  email       String?
+  phone       String?
+  socialLinks Json?    // Stores platform, url, icon as JSON
+  
+  // Stats
+  yearsOfExperience Int      @default(0)
+  studentsReached   Int      @default(0)
+  projectsCompleted Int      @default(0)
+  teachingPlatforms Int      @default(0)
+
+  updatedAt   DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @db.Text
+  icon        String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String   @db.Text
+  content     String?  @db.LongText // For detailed case study
+  image       String?
+  tags        Json?    // Array of strings
+  demoLink    String?
+  repoLink    String?
+  featured    Boolean  @default(false)
+  year        Int?
+  category     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Skill {
+  id        String   @id @default(cuid())
+  name      String
+  category  String   // e.g., "Frontend", "Backend", "Tools"
+  level     Int?     // 1-100 or 1-5
+  icon      String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Experience {
+  id          String   @id @default(cuid())
+  role        String
+  company     String
+  period      String
+  description String   @db.Text
+  highlights  Json?    // Array of strings
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Education {
+  id          String   @id @default(cuid())
+  school      String
+  degree      String
+  period      String
+  description String?  @db.Text
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

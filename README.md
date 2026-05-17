@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ihsan Bilhaq — Portfolio
 
-## Getting Started
+A production-ready personal portfolio built with **Next.js** (App Router), **TypeScript**, **Tailwind CSS**, and **Framer Motion**. Designed to communicate expertise quickly and feel modern and human.
 
-First, run the development server:
+## Stack
+
+- **Frontend:** Next.js 16, TypeScript, Tailwind CSS, Framer Motion
+- **Backend:** Next.js API Routes (REST), server-side validation
+- **Features:** Dark/light mode, responsive layout, contact form, project filtering
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  page.tsx              # Home (all sections)
+  layout.tsx            # Root layout, metadata, fonts
+  api/
+    projects/route.ts   # GET projects
+    contact/route.ts    # POST contact form
+components/
+  layout/               # Navbar, Footer, ThemeProvider
+  ui/                   # SectionHeading
+  sections/             # Hero, About, Skills, Projects, Experience, InteractiveDemo, Contact
+lib/
+  data/                 # projects, skills, experience (seed data)
+  services/             # projectService, contactService
+  validations/          # contact validation & sanitization
+  types/                # Shared TypeScript types
+  utils/                # cn()
+```
 
-## Learn More
+## API
 
-To learn more about Next.js, take a look at the following resources:
+- **GET `/api/projects`** — Returns the project list (optionally extend with query for category).
+- **POST `/api/contact`** — Accepts `name`, `email`, `subject`, `message`; validates and returns success or validation errors.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact form
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Submissions are validated and sanitized on the server. To send real emails, add your provider (e.g. Nodemailer) in `lib/services/contactService.ts` and set `CONTACT_EMAIL` in `.env` (see `.env.example`).
 
-## Deploy on Vercel
+## Build & deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy to Vercel, Netlify, or any Node host. No database required for the current setup.
